@@ -9,5 +9,35 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-180332-7670-QutritDivisibilityEntanglementBreaking",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is every completely positive trace-preserving map $T\\colon M_3(\\mathbb{C})\\to M_3(\\mathbb{C})$ that factors as $T=T_1\\circ T_2$ into two nonunitary quantum channels and lies outside $\\mathsf C^P_3$ entanglement breaking? Here $\\mathsf C^P_3$ is the closure of the endpoints of the P-divisible qutrit dynamics specified below.",
+          "title": "Davalos–Ziman–Pineda’s entanglement-breaking question for divisible qutrit channels",
+          "value": "Dimension three is the first case beyond qubits and tests whether ordinary divisibility together with exclusion from P-divisible endpoints forces the loss of entanglement."
+        },
+        "zh": {
+          "statement": "设 $T\\colon M_3(\\mathbb{C})\\to M_3(\\mathbb{C})$ 是完全正且保迹的映射，可以分解为两个非幺正量子信道的复合 $T=T_1\\circ T_2$，且 $T\\notin\\mathsf C^P_3$。这样的 $T$ 是否必定破坏纠缠？这里 $\\mathsf C^P_3$ 是下述三能级 P-可分动力学的端点集合的闭包。",
+          "title": "Davalos–Ziman–Pineda 关于可分解三能级信道是否破坏纠缠的问题",
+          "value": "三维是超出量子比特的首个维数。本题检验可分解且处于 P-可分动力学端点闭包之外的信道是否必然消除与辅助系统的纠缠。"
+        }
+      },
+      "source": {
+        "authors": [
+          "David Davalos",
+          "Mario Ziman",
+          "Carlos Pineda"
+        ],
+        "locator": "Abstract, printed and PDF p. 1, last sentence, restricted to dimension three and a decomposition into two nonunitary channels. See §§2.1–2.2, pp. 2–3, Theorem 6, pp. 9–10, and §5, p. 12.",
+        "path": "README.md",
+        "prior_credit": "Davalos, Ziman and Pineda prove the qubit result in Theorem 6 and ask about higher dimensions in the abstract. TrureTuring’s fixed QutritDivisibilityEntanglementBreakingRefutation.result refutes the qutrit implication by a channel with two nonunitary CPTP factors.",
+        "revision": "116b7199378320e20ccb2a02b2ec963697952859",
+        "sha256": "18b29553cdebabedd8043b2f2a8e9580b95c068d7b031de433f5c119fac80837"
+      },
+      "state": "preparing",
+      "target_digest": "e042062a939e12d95751ab89e14d41e7ae0a075cca6694d7ccce186051bbbd5e"
+    }
+  }
 }
