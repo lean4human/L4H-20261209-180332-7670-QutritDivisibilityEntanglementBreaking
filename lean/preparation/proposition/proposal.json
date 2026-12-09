@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Complete positivity means that every finite amplification $T\\otimes\\mathrm{id}_{M_n(\\mathbb C)}$ preserves positive semidefiniteness. Trace preservation holds on all matrices.",
+      "id": "channel",
+      "lean_fragment": "def QutritDivisibility.IsPositive {d : ℕ} (F : Map d) : Prop :=\n  ∀ ⦃X : Mat d⦄, X.PosSemidef → (F X).PosSemidef\n\ndef QutritDivisibility.IsTracePreserving {d : ℕ} (F : Map d) : Prop :=\n  ∀ X : Mat d, (F X).trace = X.trace\n\ndef QutritDivisibility.IsCPTP (F : Map 3) : Prop :=\n  (∀ (n : ℕ) ⦃X : Matrix (Fin 3 × Fin n) (Fin 3 × Fin n) ℂ⦄,\n    X.PosSemidef → (kron F (LinearMap.id : Map n) X).PosSemidef) ∧\n  IsTracePreserving F",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Both factors $T_1,T_2$ are completely positive and trace preserving. A unitary channel has the form $X\\mapsto UXU^\\dagger$ for one unitary $U$.",
+      "id": "factorization",
+      "lean_fragment": "def QutritDivisibility.IsUnitaryChannel (F : Map 3) : Prop :=\n  ∃ U : Matrix.unitaryGroup (Fin 3) ℂ, ∀ X : Mat 3,\n    F X = (U : Mat 3) * X * (U : Mat 3).conjTranspose\n\ndef QutritDivisibility.IsDivisible (F : Map 3) : Prop :=\n  ∃ G H : Map 3, IsCPTP G ∧ IsCPTP H ∧ F = G.comp H ∧\n    ¬ IsUnitaryChannel G ∧ ¬ IsUnitaryChannel H",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The dynamics is a continuous family $E_t$ of completely positive trace-preserving maps for $t\\ge 0$ with $E_0=\\mathrm{id}$. For every $0\\le t<s$ there is a positive trace-preserving linear map $V$ with $E_s=V\\circ E_t$ or $E_s=E_t\\circ V$.",
+      "id": "positive-dynamics",
+      "lean_fragment": "def QutritDivisibility.IsPDivisibleMap (E : ℝ → Map 3) : Prop :=\n  E 0 = LinearMap.id ∧\n    (∀ t, 0 ≤ t → IsCPTP (E t)) ∧\n    ContinuousOn (fun t => transferMatrix (E t)) (Set.Ici (0 : ℝ)) ∧\n    (∀ t s, 0 ≤ t → t < s → ∃ V : Map 3, (IsPositive V ∧ IsTracePreserving V) ∧\n      (E s = V.comp (E t) ∨ E s = (E t).comp V))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Take the closure of all finite-time endpoints of all such families in the matrix-unit transfer-matrix coordinates, which also admits limits of endpoints.",
+      "id": "endpoint-closure",
+      "lean_fragment": "def QutritDivisibility.pDivisibleSet : Set (Map 3) :=\n  {F | transferMatrix F ∈ closure {M | ∃ E, IsPDivisibleMap E ∧ ∃ t, 0 ≤ t ∧\n    M = transferMatrix (E t)}}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Entanglement breaking means that for every finite ancilla dimension $n$ and every positive semidefinite trace-one matrix $\\rho$ on $\\mathbb C^n\\otimes\\mathbb C^3$, the output $(\\mathrm{id}_{M_n(\\mathbb C)}\\otimes T)(\\rho)$ is a finite sum of tensor products of positive semidefinite matrices on the two factors.",
+      "id": "entanglement-breaking",
+      "lean_fragment": "def QutritDivisibility.IsSeparable {m n : ℕ}\n    (W : Matrix (Fin m × Fin n) (Fin m × Fin n) ℂ) : Prop :=\n  ∃ k : ℕ, ∃ A : Fin k → Mat m, ∃ B : Fin k → Mat n,\n    (∀ i, (A i).PosSemidef ∧ (B i).PosSemidef) ∧ W = ∑ i : Fin k, A i ⊗ₖ B i\n\ndef QutritDivisibility.IsEntanglementBreaking (F : Map 3) : Prop :=\n  ∀ (n : ℕ) (rho : Matrix (Fin n × Fin 3) (Fin n × Fin 3) ℂ),\n    rho.PosSemidef → rho.trace = 1 →\n      IsSeparable (kron (LinearMap.id : Map n) F rho)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is every completely positive trace-preserving map $T\\colon M_3(\\mathbb{C})\\to M_3(\\mathbb{C})$ that factors as $T=T_1\\circ T_2$ into two nonunitary quantum channels and lies outside $\\mathsf C^P_3$ entanglement breaking?",
+      "id": "qutrit-implication",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ F : Map 3, IsCPTP F → IsDivisible F → F ∉ pDivisibleSet → IsEntanglementBreaking F",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-116b7199378320e20ccb2a02b2ec963697952859",
+  "reading": {
+    "en": {
+      "contribution": "The registered proposition makes the qutrit question precise using two nonunitary CPTP factors, a transfer-matrix closure and separability against every finite ancilla.",
+      "credit": "David Davalos, Mario Ziman and Carlos Pineda ask the higher-dimensional question in the abstract and prove the qubit case in §3.4, Theorem 6. TrureTuring contributors provide the qutrit refutation at the cited fixed revision.",
+      "motivation": "Dimension three is the first case beyond qubits. The question tests whether divisibility and exclusion from the P-divisible endpoint closure force a quantum channel to break entanglement.",
+      "statement": "Is every completely positive trace-preserving map $T\\colon M_3(\\mathbb{C})\\to M_3(\\mathbb{C})$ that factors as $T=T_1\\circ T_2$ into two nonunitary quantum channels and lies outside $\\mathsf C^P_3$ entanglement breaking? Here $\\mathsf C^P_3$ is the closure of the endpoints of the P-divisible qutrit dynamics specified below.",
+      "title": "Davalos–Ziman–Pineda’s entanglement-breaking question for divisible qutrit channels"
+    },
+    "zh": {
+      "contribution": "形式化固定两个非幺正完全正保迹信道的复合，在传递矩阵坐标下取端点闭包，并以所有有限维辅助系统的输出可分性表达破坏纠缠。",
+      "credit": "David Davalos、Mario Ziman 和 Carlos Pineda 在摘要提出高维问题，在第 3.4 节定理 6 给出量子比特结论。三能级反例归于所引用固定版本的 TrureTuring 贡献者。",
+      "motivation": "三维是超出量子比特的首个维数。本题考察一个可分解且处于 P-可分动力学端点闭包之外的信道是否必然破坏与辅助系统的纠缠。",
+      "statement": "设 $T\\colon M_3(\\mathbb{C})\\to M_3(\\mathbb{C})$ 是完全正且保迹的映射，可以分解为两个非幺正量子信道的复合 $T=T_1\\circ T_2$，且 $T\\notin\\mathsf C^P_3$。这样的 $T$ 是否必定破坏纠缠？这里 $\\mathsf C^P_3$ 是下述三能级 P-可分动力学的端点集合的闭包。",
+      "title": "Davalos–Ziman–Pineda 关于可分解三能级信道是否破坏纠缠的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-180332-7670-QutritDivisibilityEntanglementBreaking",
+  "review_scope": {
+    "boundary_cases": "Identity is the time-zero endpoint. Closure covers limiting endpoints, and the pairwise rule explicitly accommodates singular channels. The zero-dimensional ancilla contributes no trace-one inputs.",
+    "correspondence": {
+      "conclusion": "For every finite ancillary system, amplifying the channel by the ancillary identity sends each density matrix to a separable matrix.",
+      "correspondence": "The README and linked Lean clauses preserve the stated quantifiers and implication direction. The formal propagator condition accepts either composition order. A refutation outside its endpoint closure also lies outside the source class.",
+      "definitions": "Sections 2.1–2.2 provide CPTP maps, unitary conjugation, divisibility and approximation by P-divisible endpoints. Theorem 6 uses Choi-state separability for entanglement breaking.",
+      "hypotheses": "The frozen antecedent fixes a complex-linear CPTP qutrit map, an ordered factorization into two nonunitary CPTP maps, and exclusion from the stated endpoint closure.",
+      "reviewer": "site-review-kwuJpDyeJ1P3lpyG81CLwzsHxKZ5eCbdx3knydXkujU",
+      "scope": "The paper treats unitary channels as divisible. This registration uses the two-nonunitary-factor case at dimension three, and its counterexample is admissible under the paper convention.",
+      "source_statement": "The last sentence of the abstract on p. 1 of arXiv:1812.11437v4 asks whether the implication established for qubits extends to higher dimensions. Section 5 on p. 12 restates the divisible case."
+    },
+    "dependencies": "The target imports Mathlib and defines the matrix-map tensor construction, closure and separability locally. The independent cited disproof imports the fixed upstream result.",
+    "domains": "Maps act complex-linearly on square matrices indexed by Fin 3. Ancillas range over finite natural sizes and times range over nonnegative reals.",
+    "nonvacuity": "Constant identity dynamics inhabit the endpoint class. The fixed upstream witness inhabits all three premises of the registered implication.",
+    "preparer": "site-publication-116b7199378320e20ccb2a02b2ec963697952859",
+    "reviewer": "site-review-kwuJpDyeJ1P3lpyG81CLwzsHxKZ5eCbdx3knydXkujU",
+    "source_sha256": "18b29553cdebabedd8043b2f2a8e9580b95c068d7b031de433f5c119fac80837",
+    "target_digest": "e042062a939e12d95751ab89e14d41e7ae0a075cca6694d7ccce186051bbbd5e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "David Davalos",
+      "Mario Ziman",
+      "Carlos Pineda"
+    ],
+    "locator": "Abstract, printed and PDF p. 1, last sentence, restricted to dimension three and a decomposition into two nonunitary channels. See §§2.1–2.2, pp. 2–3, Theorem 6, pp. 9–10, and §5, p. 12.",
+    "path": "README.md",
+    "prior_credit": "Davalos, Ziman and Pineda prove the qubit result in Theorem 6 and ask about higher dimensions in the abstract. TrureTuring’s fixed QutritDivisibilityEntanglementBreakingRefutation.result refutes the qutrit implication by a channel with two nonunitary CPTP factors.",
+    "revision": "116b7199378320e20ccb2a02b2ec963697952859",
+    "sha256": "18b29553cdebabedd8043b2f2a8e9580b95c068d7b031de433f5c119fac80837"
+  },
+  "source_digest": "18b29553cdebabedd8043b2f2a8e9580b95c068d7b031de433f5c119fac80837",
+  "sources": {
+    "README.md": {
+      "sha256": "18b29553cdebabedd8043b2f2a8e9580b95c068d7b031de433f5c119fac80837"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder Kronecker MatrixOrder\n\nabbrev QutritDivisibility.Mat (d : ℕ) := Matrix (Fin d) (Fin d) ℂ\n\nopen QutritDivisibility\n\nabbrev QutritDivisibility.Map (d : ℕ) := Mat d →ₗ[ℂ] Mat d\n\n/- The matrix-map tensor construction specializes the Physlib definition\n   (Copyright (c) 2025 Alex Meiburg, Apache-2.0) as used by TrureTuring's\n   D5.S3.Quantum.Foundation.FiniteKrausChannel.PhyslibLeaf.MatrixMap.kron. -/\nnoncomputable def QutritDivisibility.kron {m n : ℕ} (F : Map m) (G : Map n) :\n    Matrix (Fin m × Fin n) (Fin m × Fin n) ℂ →ₗ[ℂ]\n      Matrix (Fin m × Fin n) (Fin m × Fin n) ℂ :=\n  let basis := (Matrix.stdBasis ℂ (Fin m) (Fin m)).tensorProduct\n    (Matrix.stdBasis ℂ (Fin n) (Fin n))\n  let tensorMatrix := LinearMap.toMatrix basis basis (TensorProduct.map F G)\n  let reindex := Equiv.prodProdProdComm (Fin m) (Fin m) (Fin n) (Fin n)\n  let matrixBasis := Matrix.stdBasis ℂ (Fin m × Fin n) (Fin m × Fin n)\n  Matrix.toLin matrixBasis matrixBasis (Matrix.reindex reindex reindex tensorMatrix)\n\ndef QutritDivisibility.IsPositive {d : ℕ} (F : Map d) : Prop :=\n  ∀ ⦃X : Mat d⦄, X.PosSemidef → (F X).PosSemidef\n\ndef QutritDivisibility.IsTracePreserving {d : ℕ} (F : Map d) : Prop :=\n  ∀ X : Mat d, (F X).trace = X.trace\n\ndef QutritDivisibility.IsCPTP (F : Map 3) : Prop :=\n  (∀ (n : ℕ) ⦃X : Matrix (Fin 3 × Fin n) (Fin 3 × Fin n) ℂ⦄,\n    X.PosSemidef → (kron F (LinearMap.id : Map n) X).PosSemidef) ∧\n  IsTracePreserving F\n\ndef QutritDivisibility.IsUnitaryChannel (F : Map 3) : Prop :=\n  ∃ U : Matrix.unitaryGroup (Fin 3) ℂ, ∀ X : Mat 3,\n    F X = (U : Mat 3) * X * (U : Mat 3).conjTranspose\n\ndef QutritDivisibility.IsDivisible (F : Map 3) : Prop :=\n  ∃ G H : Map 3, IsCPTP G ∧ IsCPTP H ∧ F = G.comp H ∧\n    ¬ IsUnitaryChannel G ∧ ¬ IsUnitaryChannel H\n\nnoncomputable def QutritDivisibility.transferMatrix (F : Map 3) :=\n  LinearMap.toMatrix (Matrix.stdBasis ℂ (Fin 3) (Fin 3))\n    (Matrix.stdBasis ℂ (Fin 3) (Fin 3)) F\n\ndef QutritDivisibility.IsPDivisibleMap (E : ℝ → Map 3) : Prop :=\n  E 0 = LinearMap.id ∧\n    (∀ t, 0 ≤ t → IsCPTP (E t)) ∧\n    ContinuousOn (fun t => transferMatrix (E t)) (Set.Ici (0 : ℝ)) ∧\n    (∀ t s, 0 ≤ t → t < s → ∃ V : Map 3, (IsPositive V ∧ IsTracePreserving V) ∧\n      (E s = V.comp (E t) ∨ E s = (E t).comp V))\n\ndef QutritDivisibility.pDivisibleSet : Set (Map 3) :=\n  {F | transferMatrix F ∈ closure {M | ∃ E, IsPDivisibleMap E ∧ ∃ t, 0 ≤ t ∧\n    M = transferMatrix (E t)}}\n\ndef QutritDivisibility.IsSeparable {m n : ℕ}\n    (W : Matrix (Fin m × Fin n) (Fin m × Fin n) ℂ) : Prop :=\n  ∃ k : ℕ, ∃ A : Fin k → Mat m, ∃ B : Fin k → Mat n,\n    (∀ i, (A i).PosSemidef ∧ (B i).PosSemidef) ∧ W = ∑ i : Fin k, A i ⊗ₖ B i\n\ndef QutritDivisibility.IsEntanglementBreaking (F : Map 3) : Prop :=\n  ∀ (n : ℕ) (rho : Matrix (Fin n × Fin 3) (Fin n × Fin 3) ℂ),\n    rho.PosSemidef → rho.trace = 1 →\n      IsSeparable (kron (LinearMap.id : Map n) F rho)\n\n/-- Davalos, Ziman and Pineda, arXiv:1812.11437v4, abstract, qutrit case. -/\ndef wishpool_target_prop : Prop :=\n  ∀ F : Map 3, IsCPTP F → IsDivisible F → F ∉ pDivisibleSet → IsEntanglementBreaking F\n",
+    "state": "preparing",
+    "target_digest": "e042062a939e12d95751ab89e14d41e7ae0a075cca6694d7ccce186051bbbd5e"
+  },
+  "target_id": "proposition"
+}
