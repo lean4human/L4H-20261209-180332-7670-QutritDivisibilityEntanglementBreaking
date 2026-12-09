@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At ancillary dimension zero the amplification acts on zero matrices. Dimension one tests ordinary positivity and follows from the higher-dimensional test by compression.",
+      "clause": "channel",
+      "conclusion": "The amplified output preserves positive semidefiniteness and the unamplified map preserves trace on the full matrix algebra.",
+      "definitions": "The matrix-map tensor construction uses standard matrix-unit bases. IsCPTP applies it to F and the ancillary identity and conjoins trace preservation.",
+      "dependencies": "Target lines 5–22 supply the complex vector space and tensor representation. Reversing the tensor factors uses the coordinate permutation of the product basis.",
+      "hypotheses": "The quantified map has qutrit input and output and is complex-linear. The target separately assumes the same channel predicate for each factor.",
+      "nonvacuity": "The identity satisfies the channel condition. The fixed refutation also exhibits a CPTP channel satisfying the remaining premises.",
+      "quantifiers": "Complete positivity tests each finite ancillary dimension and each positive semidefinite input. Trace preservation ranges over every matrix.",
+      "scope_and_credit": "Paper §2.1, p. 2, writes the ancillary identity on the left. Swapping tensor factors preserves positive semidefiniteness and gives the frozen convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Section 2.1 also counts unitary channels as divisible. The registered question explicitly selects the two-factor case of its divisible class.",
+      "clause": "factorization",
+      "conclusion": "IsDivisible encodes membership in the two-nonunitary-factor part of the divisible channels considered in the abstract.",
+      "definitions": "G.comp H applies H first and G second. The unitary predicate uses conjugate transpose and a single member of the matrix unitary group.",
+      "dependencies": "The factorization uses the channel predicate from lines 30–33 and the matrix unitary group on Fin 3 over the complex numbers.",
+      "hypotheses": "Both factors are CPTP and each fails the unitary-channel predicate. Their composition equals the entire linear map F.",
+      "nonvacuity": "The fixed upstream theorem uses the composition of the depolarizing and Werner–Holevo channels, with both factors nonunitary as required.",
+      "quantifiers": "There exists an ordered pair of qutrit maps. For each alleged unitary factor a single unitary matrix would have to implement conjugation on every input.",
+      "scope_and_credit": "Davalos, Ziman and Pineda supply the paper definition. The two-factor restriction preserves applicability of a counterexample with both factors nonunitary.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Time zero is included and the condition for equal times follows using the identity. Singular earlier channels can be handled by the stated existence criterion.",
+      "clause": "positive-dynamics",
+      "conclusion": "The disjunction allows the propagator before or after the earlier map. The existence test applies to singular and invertible earlier maps alike.",
+      "definitions": "Continuity uses the matrix-unit transfer coordinates on the nonnegative real half-line. The propagator preserves positive semidefiniteness and trace.",
+      "dependencies": "This clause uses the transfer matrix from lines 43–45, the CPTP condition in lines 30–33 and the positivity and trace predicates in lines 24–28.",
+      "hypotheses": "The dynamics starts at the identity. At each nonnegative time its value is CPTP, and each time pair admits at least one of the indicated composition orders.",
+      "nonvacuity": "The path constantly equal to the identity is continuous and admits the identity propagator for every time pair.",
+      "quantifiers": "For every ordered pair of nonnegative real times with strict inequality, there exists a positive trace-preserving propagator for that pair.",
+      "scope_and_credit": "Section 2.2 defines the inverse expression when available. Its printed order fits the right-composition branch. The Lean disjunction records a larger formal class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Finite endpoints on a bounded interval can be represented by continuing the path constantly after the endpoint. Limits at infinite time are included by closure.",
+      "clause": "endpoint-closure",
+      "conclusion": "Exclusion from the larger formal endpoint closure implies exclusion from the paper endpoint closure via inclusion in the other direction.",
+      "definitions": "The closure is taken on the matrices representing the complex-linear maps in the matrix-unit basis of the qutrit algebra.",
+      "dependencies": "Closure uses the finite-dimensional transfer-matrix topology. All norms on this coordinate space induce the same convergence.",
+      "hypotheses": "The universal question assumes the given channel lies in the complement of the specified closure. The definition imposes no separate rank or determinant hypothesis.",
+      "nonvacuity": "The identity appears at time zero. The fixed theorem supplies a channel outside the closure, so its complement is populated.",
+      "quantifiers": "The endpoint set ranges over all admissible dynamics and every finite nonnegative real time. Its closure also permits limits of varying dynamics.",
+      "scope_and_credit": "The article’s §2.2 wording of arbitrary precision and possible infinite time motivates closure. The two-sided propagation rule belongs to the formal target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 there is no trace-one input. At n = 1 the ancillary factor is scalar, and ordinary positivity suffices in that case.",
+      "clause": "entanglement-breaking",
+      "conclusion": "For the trace-one amplified output, normalizing each nonzero product term by the factor traces yields the usual separable density matrix condition.",
+      "definitions": "The ancillary identity acts on the first tensor factor and the qutrit channel on the second. IsSeparable uses a finite family on the same product index type.",
+      "dependencies": "The amplification uses the tensor map in lines 14–22. Trace preservation for the channel gives the trace-one normalization used in the separability interpretation.",
+      "hypotheses": "The input must be positive semidefinite and have trace one. Each summand has two positive semidefinite matrix factors.",
+      "nonvacuity": "Maximally entangled density matrices at n = 3 are admissible inputs. The fixed refutation uses one such input to falsify this conclusion.",
+      "quantifiers": "For every finite ancillary size and every density matrix of the joint system, there exists a finite decomposition of the output into positive semidefinite tensor products.",
+      "scope_and_credit": "The paper’s Theorem 6 in §3.4, pp. 9–10, uses Choi-state separability for the qubit result. The frozen target uses the all-ancilla formulation for qutrits.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The abstract asks about higher dimensions and this registration fixes dimension three. The qubit theorem applies at dimension two.",
+      "clause": "qutrit-implication",
+      "conclusion": "The registered proposition asks whether these assumptions force entanglement breaking. The cited theorem has type negated claim and witnesses failure of this implication.",
+      "definitions": "Qutrit means the complex 3 by 3 matrix algebra. The endpoint class and ordinary factorization are the two classes specified in the preceding clauses.",
+      "dependencies": "The registered proposition depends only on its local definitions and Mathlib. TrureTuring enters through the separate citation proof.",
+      "hypotheses": "The channel is CPTP, has two nonunitary CPTP factors, and lies outside the closure of P-divisible endpoints under the stated propagation rule.",
+      "nonvacuity": "Upstream result applies the universal proposition to its specific CPTP witness, using the two-factor decomposition and endpoint exclusion, then contradicts entanglement breaking.",
+      "quantifiers": "The target quantifies over every complex-linear qutrit map. The three premises are implications into the entanglement-breaking predicate.",
+      "scope_and_credit": "The paper authors posed the higher-dimensional question and established the qubit implication. The qutrit refutation is credited to TrureTuring contributors.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2b033341b2147cc1e6de01c06e17f75e57d70e1be71170c1b68b1a5aa7c22303",
+  "repository": "lean4human/L4H-20261209-180332-7670-QutritDivisibilityEntanglementBreaking",
+  "reviewer_operation": "site-review-kwuJpDyeJ1P3lpyG81CLwzsHxKZ5eCbdx3knydXkujU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses cover the universal qutrit channel, its two nonunitary factors, the positive trace-preserving propagation at every time pair, closure of all finite-time endpoints, separability of the output for each ancillary density matrix, and the final implication. The paper gives the qubit theorem and poses the higher-dimensional question. The explicit dimension restriction, factorization scope and larger formal endpoint class account for how the fixed qutrit refutation applies to the question in the abstract.",
+  "source_digest": "18b29553cdebabedd8043b2f2a8e9580b95c068d7b031de433f5c119fac80837",
+  "target_id": "proposition"
+}

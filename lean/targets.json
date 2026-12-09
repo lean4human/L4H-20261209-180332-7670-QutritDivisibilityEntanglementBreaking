@@ -24,6 +24,30 @@
           "value": "三维是超出量子比特的首个维数。本题检验可分解且处于 P-可分动力学端点闭包之外的信道是否必然消除与辅助系统的纠缠。"
         }
       },
+      "review": {
+        "boundary_cases": "Identity is the time-zero endpoint. Closure covers limiting endpoints, and the pairwise rule explicitly accommodates singular channels. The zero-dimensional ancilla contributes no trace-one inputs.",
+        "correspondence": {
+          "conclusion": "For every finite ancillary system, amplifying the channel by the ancillary identity sends each density matrix to a separable matrix.",
+          "correspondence": "The README and linked Lean clauses preserve the stated quantifiers and implication direction. The formal propagator condition accepts either composition order. A refutation outside its endpoint closure also lies outside the source class.",
+          "definitions": "Sections 2.1–2.2 provide CPTP maps, unitary conjugation, divisibility and approximation by P-divisible endpoints. Theorem 6 uses Choi-state separability for entanglement breaking.",
+          "hypotheses": "The frozen antecedent fixes a complex-linear CPTP qutrit map, an ordered factorization into two nonunitary CPTP maps, and exclusion from the stated endpoint closure.",
+          "reviewer": "site-review-kwuJpDyeJ1P3lpyG81CLwzsHxKZ5eCbdx3knydXkujU",
+          "scope": "The paper treats unitary channels as divisible. This registration uses the two-nonunitary-factor case at dimension three, and its counterexample is admissible under the paper convention.",
+          "source_statement": "The last sentence of the abstract on p. 1 of arXiv:1812.11437v4 asks whether the implication established for qubits extends to higher dimensions. Section 5 on p. 12 restates the divisible case."
+        },
+        "dependencies": "The target imports Mathlib and defines the matrix-map tensor construction, closure and separability locally. The independent cited disproof imports the fixed upstream result.",
+        "domains": "Maps act complex-linearly on square matrices indexed by Fin 3. Ancillas range over finite natural sizes and times range over nonnegative reals.",
+        "evidence": {
+          "audit_sha256": "36554851507dcad7697a44be190127e9d4fb6236ba53ee71b2f1200729ff1872",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2b033341b2147cc1e6de01c06e17f75e57d70e1be71170c1b68b1a5aa7c22303"
+        },
+        "nonvacuity": "Constant identity dynamics inhabit the endpoint class. The fixed upstream witness inhabits all three premises of the registered implication.",
+        "preparer": "site-publication-116b7199378320e20ccb2a02b2ec963697952859",
+        "reviewer": "site-review-kwuJpDyeJ1P3lpyG81CLwzsHxKZ5eCbdx3knydXkujU",
+        "source_sha256": "18b29553cdebabedd8043b2f2a8e9580b95c068d7b031de433f5c119fac80837",
+        "target_digest": "e042062a939e12d95751ab89e14d41e7ae0a075cca6694d7ccce186051bbbd5e"
+      },
       "source": {
         "authors": [
           "David Davalos",
@@ -36,7 +60,7 @@
         "revision": "116b7199378320e20ccb2a02b2ec963697952859",
         "sha256": "18b29553cdebabedd8043b2f2a8e9580b95c068d7b031de433f5c119fac80837"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e042062a939e12d95751ab89e14d41e7ae0a075cca6694d7ccce186051bbbd5e"
     }
   }
