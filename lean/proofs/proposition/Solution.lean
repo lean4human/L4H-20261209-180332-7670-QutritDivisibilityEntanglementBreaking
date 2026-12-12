@@ -2,6 +2,7 @@
 import Target
 import D5.S3.QuantumChannels.QutritDivisibilityEntanglementBreakingRefutation
 
+set_option maxRecDepth 4096 in
 theorem wishpool_disproof : ¬ wishpool_target_prop := by
   change ¬ D5.S3.QuantumChannels.QutritDivisibilityEntanglementBreakingRefutation.claim
   exact D5.S3.QuantumChannels.QutritDivisibilityEntanglementBreakingRefutation.result
